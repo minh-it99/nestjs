@@ -71,21 +71,32 @@ $ npm run build
 1. Clone the repository
 2. Install dependencies: `npm install`
 3. Start development server: `npm run start:dev`
-4. The API will be available at `http://localhost:3000`
+4. The API will be available at `http://localhost:8000`
 
-## Scripts Overview
+# Docker Setup PostgreSQL
+```bash
+docker-compose up -d postgres
+```
 
-| Script | Description |
-|--------|-------------|
-| `start` | Start the application |
-| `start:dev` | Start in development mode with watch |
-| `start:debug` | Start in debug mode with watch |
-| `start:prod` | Start in production mode |
-| `build` | Build the application |
-| `format` | Format code with Prettier |
-| `lint` | Lint and fix code with ESLint |
-| `test` | Run unit tests |
-| `test:watch` | Run tests in watch mode |
-| `test:cov` | Run tests with coverage |
-| `test:e2e` | Run end-to-end tests |
-| `test:debug` | Run tests in debug mode |
+```bash
+docker-compose down
+```
+
+```bash
+docker-compose logs postgres
+```
+
+## Update .env
+
+```env
+PORT=8000
+
+# PostgreSQL Configuration
+POSTGRES_DB=nestjs_db
+POSTGRES_USER=nestjs_user
+POSTGRES_PASSWORD=nestjs_password
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+
+# Application Configuration
+DATABASE_URL=postgresql://nestjs_user:nestjs_password@localhost:5432/nestjs_db
