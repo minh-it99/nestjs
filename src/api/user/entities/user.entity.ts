@@ -5,6 +5,7 @@ import {
   ManyToMany,
   JoinTable,
   OneToMany,
+  Unique,
 } from 'typeorm';
 import { IsEmail } from 'class-validator';
 import { ArticleEntity } from '../../article/entities/article.entity';
@@ -14,10 +15,10 @@ export class UserEntity {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
+  @Column({ unique: true })
   username: string;
 
-  @Column()
+  @Column({ unique: true })
   @IsEmail()
   email: string;
 
@@ -27,7 +28,7 @@ export class UserEntity {
   @Column({ default: '' })
   image: string;
 
-  @Column({ select: false })
+  @Column()
   password: string;
 
   @ManyToMany((type) => ArticleEntity)

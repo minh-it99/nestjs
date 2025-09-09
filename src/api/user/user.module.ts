@@ -11,10 +11,11 @@ import { AuthService } from './auth.service';
     JwtModule.register({
       global: true,
       secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: '8h' },
+      signOptions: { expiresIn: '1d' },
     }),
   ],
   controllers: [UserController, AuthController],
   providers: [UserService, UserRepository, AuthService],
+  exports: [UserService, UserRepository],
 })
 export class UserModule {}

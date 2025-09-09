@@ -27,7 +27,7 @@ export class AuthService {
         token: await this.jwtService.signAsync(payload, {
           secret: process.env.JWT_SECRET,
         }),
-      }
+      },
     };
   }
 
@@ -46,7 +46,7 @@ export class AuthService {
         token: await this.jwtService.signAsync(payload, {
           secret: process.env.JWT_SECRET,
         }),
-      }
+      },
     };
   }
 }

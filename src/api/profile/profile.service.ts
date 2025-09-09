@@ -1,26 +1,41 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
+import { UserRepository } from '../user/user.repository';
+import { UserEntity } from '../user/entities/user.entity';
+import { InjectRepository } from '@nestjs/typeorm';
+import { FollowsEntity } from './entities/follow.entity';
+import { Repository } from 'typeorm';
+import { FollowsRepository } from './follow.repository';
 
 @Injectable()
 export class ProfileService {
-  create(createProfileDto: CreateProfileDto) {
-    return 'This action adds a new profile';
-  }
+  constructor(
+    private readonly userRepository: UserRepository,
+    private readonly followsRepository: FollowsRepository
+  ) {}
 
-  findAll() {
-    return `This action returns all profile`;
-  }
+  async findAllRelateByUserName(username: string, currentUser: UserEntity) {
+    const profileUser = await this.userRepository.findOne({
+      where: { username },
+    });
 
-  findOne(id: number) {
-    return `This action returns a #${id} profile`;
-  }
+    if (!profileUser) {
+      throw new NotFoundException('User not found');
+    }
 
-  update(id: number, updateProfileDto: UpdateProfileDto) {
-    return `This action updates a #${id} profile`;
-  }
+    const follows = await this.followsRepository.findOne({
+      where: {
+        followerId: currentUser.id,
+        followingId: profileUser.id,
+      },
+    });
 
-  remove(id: number) {
-    return `This action removes a #${id} profile`;
+    return {
+      profile: {
+        ...profileUser,
+        following: follows ? true : false,
+      },
+    };
   }
 }
