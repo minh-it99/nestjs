@@ -1,6 +1,6 @@
-import {Entity, PrimaryGeneratedColumn, Column} from 'typeorm';
+import {Entity, PrimaryGeneratedColumn, Column, ManyToMany, JoinTable, OneToMany} from 'typeorm';
 import { IsEmail } from 'class-validator';
-// import { ArticleEntity } from '../article/article.entity';
+import { ArticleEntity } from '../../article/entities/article.entity';
 
 @Entity('user')
 export class UserEntity {
@@ -25,10 +25,10 @@ export class UserEntity {
   password: string;
   
 
-//   @ManyToMany(type => ArticleEntity)
-//   @JoinTable()
-//   favorites: ArticleEntity[];
+  @ManyToMany(type => ArticleEntity)
+  @JoinTable()
+  favorites: ArticleEntity[];
 
-//   @OneToMany(type => ArticleEntity, article => article.author)
-//   articles: ArticleEntity[];
+  @OneToMany(type => ArticleEntity, article => article.author)
+  articles: ArticleEntity[];
 }

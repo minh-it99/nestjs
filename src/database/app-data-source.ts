@@ -1,6 +1,10 @@
 import { DataSource } from 'typeorm';
 import { config } from 'dotenv';
 import { UserEntity } from '../api/user/entities/user.entity';
+import { ArticleEntity } from '../api/article/entities/article.entity';
+import { CommentEntity } from '../api/article/entities/comment.entity';
+import { FollowsEntity } from '../api/profile/entities/follow.entity';
+import { TagEntity } from '../api/tag/entities/tag.entity';
 
 config();
 
@@ -13,7 +17,11 @@ export const AppDataSource = new DataSource({
   database: process.env.POSTGRES_DB || 'nestjs_db',
   entities: [
     // Import entity classes directly
-    UserEntity
+    UserEntity,
+    ArticleEntity,
+    CommentEntity,
+    FollowsEntity,
+    TagEntity
   ],
   synchronize: false,
   logging: true,
