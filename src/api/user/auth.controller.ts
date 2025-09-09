@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  HttpCode,
 } from '@nestjs/common';
 import { LoginDto } from './dto/login-user.dto';
 import { AuthService } from './auth.service';
@@ -20,6 +21,7 @@ export class AuthController {
     return this.authService.register(registerDto);
   }
 
+  @HttpCode(200)
   @Post('/login')
   signIn(@Body() loginDto: LoginDto) {
     return this.authService.signIn(loginDto);

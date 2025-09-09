@@ -1,15 +1,19 @@
 import {
+  Injectable,
   CanActivate,
   ExecutionContext,
-  Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { UserService } from '../../api/user/user.service';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private jwtService: JwtService) {}
+  constructor(
+    private readonly userService: UserService,
+    private readonly jwtService: JwtService,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
@@ -21,11 +25,21 @@ export class AuthGuard implements CanActivate {
       const payload = await this.jwtService.verifyAsync(token, {
         secret: process.env.JWT_SECRET,
       });
-      request['user'] = payload;
-    } catch {
-      throw new UnauthorizedException();
+
+      if (!payload.sub) {
+        throw new UnauthorizedException('Invalid user');
+      }
+
+      const user = await this.userService.findById(payload.sub);
+      if (!user) {
+        throw new UnauthorizedException('User not found');
+      }
+      request.user = user;
+
+      return true;
+    } catch (error) {
+      throw new UnauthorizedException('Invalid user');
     }
-    return true;
   }
 
   private extractTokenFromHeader(request: Request): string | undefined {
