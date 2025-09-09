@@ -20,9 +20,9 @@ export const MigrationDataSource = new DataSource({
     CommentEntity,
     UserEntity,
     FollowsEntity,
-    TagEntity
+    TagEntity,
   ],
   migrations: ['src/migrations/*{.ts,.js}'],
   synchronize: false,
   logging: true,
-}); 
+});

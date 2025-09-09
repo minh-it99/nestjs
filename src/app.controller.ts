@@ -21,6 +21,6 @@ export class AppController {
         name: 'Sample Item',
         description: 'This is a sample item for demonstration purposes.',
       },
-    }
+    };
   }
 }

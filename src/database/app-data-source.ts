@@ -21,8 +21,8 @@ export const AppDataSource = new DataSource({
     ArticleEntity,
     CommentEntity,
     FollowsEntity,
-    TagEntity
+    TagEntity,
   ],
   synchronize: false,
   logging: true,
-}); 
+});

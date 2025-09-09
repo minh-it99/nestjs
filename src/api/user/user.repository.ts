@@ -4,7 +4,7 @@ import { UserEntity } from './entities/user.entity';
 
 @Injectable()
 export class UserRepository extends Repository<UserEntity> {
-    constructor(@Inject('DATA_SOURCE') dataSource: DataSource) {
-        super(UserEntity, dataSource.createEntityManager());
-    }
+  constructor(@Inject('DATA_SOURCE') dataSource: DataSource) {
+    super(UserEntity, dataSource.createEntityManager());
+  }
 }
