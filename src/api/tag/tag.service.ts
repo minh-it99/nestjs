@@ -10,9 +10,9 @@ export class TagService {
       .createQueryBuilder('tag')
       .select('tag.tag')
       .getRawMany();
-    
+
     return {
-      tags: tags.map(t => t.tag_tag)
-    }
+      tags: tags.map((t) => t.tag_tag),
+    };
   }
 }

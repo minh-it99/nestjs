@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateProfileDto } from './dto/create-profile.dto';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UserRepository } from '../user/user.repository';
@@ -43,7 +47,7 @@ export class ProfileService {
     const profileUser = await this.userRepository.findOne({
       where: { username },
     });
-    
+
     if (!profileUser) {
       throw new NotFoundException('User not found');
     }
@@ -76,7 +80,7 @@ export class ProfileService {
     const profileUser = await this.userRepository.findOne({
       where: { username },
     });
-    
+
     if (!profileUser) {
       throw new NotFoundException('User not found');
     }
@@ -87,7 +91,7 @@ export class ProfileService {
         followingId: profileUser.id,
       },
     });
-    
+
     if (!follows) {
       throw new BadRequestException('You are not following this user');
     }
