@@ -12,7 +12,7 @@ import { FollowsRepository } from './follow.repository';
 export class ProfileService {
   constructor(
     private readonly userRepository: UserRepository,
-    private readonly followsRepository: FollowsRepository
+    private readonly followsRepository: FollowsRepository,
   ) {}
 
   async findAllRelateByUserName(username: string, currentUser: UserEntity) {

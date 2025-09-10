@@ -9,9 +9,7 @@ import { UserEntity } from '../user/entities/user.entity';
 import { FollowsRepository } from './follow.repository';
 
 @Module({
-  imports: [
-    UserModule,
-  ],
+  imports: [UserModule],
   controllers: [ProfileController],
   providers: [ProfileService, AuthGuard, FollowsRepository],
   exports: [ProfileService],

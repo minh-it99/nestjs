@@ -25,9 +25,6 @@ export class ProfileController {
     @Param('username') username: string,
     @CurrentUser() user: UserEntity,
   ) {
-    return await this.profileService.findAllRelateByUserName(
-      username,
-      user,
-    );
+    return await this.profileService.findAllRelateByUserName(username, user);
   }
 }

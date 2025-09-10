@@ -7,9 +7,15 @@ import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class UserService {
-  constructor(private readonly userRepository: UserRepository, private readonly jwtService: JwtService) {}
+  constructor(
+    private readonly userRepository: UserRepository,
+    private readonly jwtService: JwtService,
+  ) {}
 
-  async update(id: number, updateUserDto: UpdateUserDto): Promise<RegisterUserResponse> {
+  async update(
+    id: number,
+    updateUserDto: UpdateUserDto,
+  ): Promise<RegisterUserResponse> {
     const user = await this.userRepository.findOne({ where: { id } });
 
     if (!user) {
@@ -32,8 +38,8 @@ export class UserService {
         token: await this.jwtService.signAsync(payload, {
           secret: process.env.JWT_SECRET,
         }),
-      }
-    }
+      },
+    };
   }
 
   async findById(id: string) {
