@@ -5,5 +5,5 @@ export class UpdateUserDto {
     bio: string;
     email: string;
     password: string;
-  }
+  };
 }

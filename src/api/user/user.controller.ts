@@ -1,4 +1,13 @@
-import { Controller, Get, Param, Delete, UseGuards, Put, Body, HttpCode } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Delete,
+  UseGuards,
+  Put,
+  Body,
+  HttpCode,
+} from '@nestjs/common';
 import { UserService } from './user.service';
 import { AuthGuard } from '../../common/guards/auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -20,7 +29,10 @@ export class UserController {
   @HttpCode(200)
   @UseGuards(AuthGuard)
   @Put()
-  async update(@CurrentUser() user: UserEntity, @Body() updateUserDto: UpdateUserDto) {
+  async update(
+    @CurrentUser() user: UserEntity,
+    @Body() updateUserDto: UpdateUserDto,
+  ) {
     return this.userService.update(user.id, updateUserDto);
   }
 }
