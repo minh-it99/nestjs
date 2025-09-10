@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  CanActivate,
-  ExecutionContext,
-} from '@nestjs/common';
+import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { UserService } from '../../api/user/user.service';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
@@ -17,7 +13,7 @@ export class OptionalAuthGuard implements CanActivate {
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
     const token = this.extractTokenFromHeader(request);
-    
+
     // Nếu không có token, cho phép truy cập nhưng không set user
     if (!token) {
       request.user = null;
@@ -52,4 +48,4 @@ export class OptionalAuthGuard implements CanActivate {
     const [type, token] = request.headers.authorization?.split(' ') ?? [];
     return type === 'Token' ? token : undefined;
   }
-} 
+}

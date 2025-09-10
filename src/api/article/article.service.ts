@@ -27,7 +27,11 @@ export class ArticleService {
     private readonly userRepository: UserRepository,
   ) {}
 
-  async getAll(req: Request, query: QueryFilterArticleDto, currentUser?: UserEntity) {
+  async getAll(
+    req: Request,
+    query: QueryFilterArticleDto,
+    currentUser?: UserEntity,
+  ) {
     const { limit, offset, tag, author, favorited } = query;
 
     const queryBuilder = this.articleRepository.createQueryBuilder('article');
@@ -36,46 +40,51 @@ export class ArticleService {
 
     if (currentUser) {
       queryBuilder.leftJoin(
-        'user_favorites_article', 
-        'favorite', 
-        'favorite.articleId = article.id AND favorite.userId = :userId', 
-        { userId: currentUser.id }
+        'user_favorites_article',
+        'favorite',
+        'favorite.articleId = article.id AND favorite.userId = :userId',
+        { userId: currentUser.id },
       );
-      queryBuilder.addSelect('CASE WHEN favorite.userId IS NOT NULL THEN true ELSE false END', 'favorited');
+      queryBuilder.addSelect(
+        'CASE WHEN favorite.userId IS NOT NULL THEN true ELSE false END',
+        'favorited',
+      );
     }
 
     // Handle feed logic first
     const currentPath = req.path;
     const isFeed = currentPath.includes('/feed');
-    
+
     if (isFeed && currentUser) {
-      queryBuilder.where('author.id = :userId', { userId: currentUser.id })
-      .orWhere('favorite.userId = :userId', { userId: currentUser.id });
+      queryBuilder
+        .where('author.id = :userId', { userId: currentUser.id })
+        .orWhere('favorite.userId = :userId', { userId: currentUser.id });
     } else {
       // Handle other filters
       let whereConditions: string[] = [];
       let parameters: any = {};
-      
+
       if (tag) {
         whereConditions.push('article.tagList LIKE :tag');
         parameters.tag = `%${tag}%`;
       }
-      
+
       if (author) {
         whereConditions.push('author.username = :author');
         parameters.author = author;
       }
 
-      if (favorited) { // value is username của user đã favorite
+      if (favorited) {
+        // value is username của user đã favorite
         queryBuilder.innerJoin(
-          'user_favorites_article', 
-          'user_fav', 
-          'user_fav.articleId = article.id'
+          'user_favorites_article',
+          'user_fav',
+          'user_fav.articleId = article.id',
         );
         queryBuilder.innerJoin(
-          'user', 
-          'fav_user', 
-          'fav_user.id = user_fav.userId AND fav_user.username = :favorited'
+          'user',
+          'fav_user',
+          'fav_user.id = user_fav.userId AND fav_user.username = :favorited',
         );
         parameters.favorited = favorited;
       }
@@ -99,19 +108,21 @@ export class ArticleService {
     queryBuilder.orderBy('article.created', 'DESC');
 
     let articles;
-    
+
     if (currentUser) {
       const rawResults = await queryBuilder.getRawAndEntities();
       articles = rawResults.entities.map((article, index) => ({
         ...article,
-        favorited: rawResults.raw[index].favorited === '1' || rawResults.raw[index].favorited === true
+        favorited:
+          rawResults.raw[index].favorited === '1' ||
+          rawResults.raw[index].favorited === true,
       }));
     } else {
       articles = await queryBuilder.getMany();
       // Thêm favorited = false cho các article khi không có user
-      articles = articles.map(article => ({
+      articles = articles.map((article) => ({
         ...article,
-        favorited: false
+        favorited: false,
       }));
     }
 
@@ -128,20 +139,26 @@ export class ArticleService {
 
     if (currentUser) {
       queryBuilder.leftJoin(
-        'user_favorites_article', 
-        'favorite', 
-        'favorite.articleId = article.id AND favorite.userId = :userId', 
-        { userId: currentUser.id }
+        'user_favorites_article',
+        'favorite',
+        'favorite.articleId = article.id AND favorite.userId = :userId',
+        { userId: currentUser.id },
       );
-      queryBuilder.addSelect('CASE WHEN favorite.userId IS NOT NULL THEN true ELSE false END', 'favorited');
+      queryBuilder.addSelect(
+        'CASE WHEN favorite.userId IS NOT NULL THEN true ELSE false END',
+        'favorited',
+      );
 
       queryBuilder.leftJoin(
         'follows',
         'follow',
         'follow.followingId = article.authorId AND follow.followerId = :userId',
-        { userId: currentUser.id }
+        { userId: currentUser.id },
       );
-      queryBuilder.addSelect('CASE WHEN follow.followerId IS NOT NULL THEN true ELSE false END', 'following');
+      queryBuilder.addSelect(
+        'CASE WHEN follow.followerId IS NOT NULL THEN true ELSE false END',
+        'following',
+      );
     }
 
     let article;
@@ -153,11 +170,15 @@ export class ArticleService {
       }
       article = {
         ...rawResult.entities[0],
-        favorited: rawResult.raw[0].favorited === '1' || rawResult.raw[0].favorited === true,
+        favorited:
+          rawResult.raw[0].favorited === '1' ||
+          rawResult.raw[0].favorited === true,
         author: {
           ...rawResult.entities[0].author,
-          following: rawResult.raw[0].following === '1' || rawResult.raw[0].following === true
-        }
+          following:
+            rawResult.raw[0].following === '1' ||
+            rawResult.raw[0].following === true,
+        },
       };
     } else {
       article = await queryBuilder.getOne();
@@ -220,7 +241,7 @@ export class ArticleService {
 
     createArticleDto.article.tagList.map(async (tag) => {
       await this.tagRepository.save({
-        tag
+        tag,
       });
     });
 
@@ -229,7 +250,10 @@ export class ArticleService {
     };
   }
 
-  async getComments(slug: string, user?: UserEntity): Promise<{
+  async getComments(
+    slug: string,
+    user?: UserEntity,
+  ): Promise<{
     comments: {
       id: number;
       body: string;
@@ -352,7 +376,7 @@ export class ArticleService {
     }
 
     const alreadyFavorited = userWithFavorites.favorites.some(
-      (fav) => fav.id === article.id
+      (fav) => fav.id === article.id,
     );
 
     if (alreadyFavorited) {
@@ -393,7 +417,7 @@ export class ArticleService {
     }
 
     const favoriteIndex = userWithFavorites.favorites.findIndex(
-      (fav) => fav.id === article.id
+      (fav) => fav.id === article.id,
     );
 
     if (favoriteIndex === -1) {

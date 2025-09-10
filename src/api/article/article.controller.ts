@@ -11,6 +11,7 @@ import {
   Put,
   Query,
   Req,
+  UseInterceptors,
 } from '@nestjs/common';
 import { ArticleService } from './article.service';
 import {
@@ -25,7 +26,9 @@ import { CurrentUser } from 'src/common/decorators/current-user.decorator';
 import { UserEntity } from '../user/entities/user.entity';
 import { QueryFilterArticleDto } from './dto/query-filter-article.dto';
 import type { Request } from 'express';
+import { LoggingInterceptor } from 'src/common/interceptors/logging.interceptor';
 
+@UseInterceptors(LoggingInterceptor)
 @Controller('articles')
 export class ArticleController {
   constructor(private readonly articleService: ArticleService) {}
@@ -33,7 +36,11 @@ export class ArticleController {
   @UseGuards(OptionalAuthGuard)
   @HttpCode(200)
   @Get(['', 'feed'])
-  async getAll(@Req() req: Request, @Query() query: QueryFilterArticleDto, @CurrentUser() user?: UserEntity) {
+  async getAll(
+    @Req() req: Request,
+    @Query() query: QueryFilterArticleDto,
+    @CurrentUser() user?: UserEntity,
+  ) {
     return await this.articleService.getAll(req, query, user);
   }
 
@@ -68,7 +75,10 @@ export class ArticleController {
   @UseGuards(OptionalAuthGuard)
   @HttpCode(200)
   @Get(':slug/comments')
-  async getComments(@Param('slug') slug: string, @CurrentUser() user?: UserEntity) {
+  async getComments(
+    @Param('slug') slug: string,
+    @CurrentUser() user?: UserEntity,
+  ) {
     return await this.articleService.getComments(slug, user);
   }
 
@@ -101,10 +111,7 @@ export class ArticleController {
   @UseGuards(AuthGuard)
   @HttpCode(200)
   @Post(':slug/favorite')
-  async favorite(
-    @Param('slug') slug: string,
-    @CurrentUser() user: UserEntity,
-  ) {
+  async favorite(@Param('slug') slug: string, @CurrentUser() user: UserEntity) {
     return await this.articleService.favorite(slug, user);
   }
 
