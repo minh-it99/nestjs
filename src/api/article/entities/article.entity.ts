@@ -2,11 +2,9 @@ import {
   Entity,
   PrimaryGeneratedColumn,
   Column,
-  OneToOne,
   ManyToOne,
   OneToMany,
   JoinColumn,
-  AfterUpdate,
   BeforeUpdate,
 } from 'typeorm';
 import { UserEntity } from '../../user/entities/user.entity';
